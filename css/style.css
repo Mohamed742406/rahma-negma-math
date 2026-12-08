@@ -813,3 +813,33 @@ hr.soft { border: none; border-top: 3px dashed #fde68a; margin: 16px 0; }
   .brand-text h1 { font-size: 1.2rem; }
   .chip { font-size: .7rem; }
 }
+
+/* ===== قصة نلاحظ (شنطة اللعب المكركبة) ===== */
+.story-scene { background:#FFF9F0; border:2px dashed #F5C993; border-radius:18px; padding:18px 12px; display:flex; flex-direction:column; gap:14px; margin-bottom:14px; }
+.story-toys { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.story-toy { font-size:42px; background:#fff; border:3px solid #F0DFC8; border-radius:18px; width:76px; height:76px; position:relative; transition:all .25s; cursor:pointer; }
+.story-toy.gathered { border-color:#22A75D; background:#EAF9F0; transform:scale(1.06); }
+.story-toy.marked { border-color:#2E9CDB; background:#EAF5FC; }
+.story-toy .toy-num { position:absolute; top:-14px; inset-inline-start:-12px; background:#FF6B1A; color:#fff; font-size:19px; font-weight:800; border-radius:50%; width:34px; height:34px; display:grid; place-items:center; }
+.story-big { text-align:center; font-size:1.5rem; font-weight:800; color:#22A75D; }
+.story-towers { display:flex; flex-direction:column; gap:8px; }
+.story-towers-row { display:flex; gap:22px; justify-content:center; }
+.story-tower { background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px; border-radius:14px; cursor:default; }
+.story-tower.ask { outline:3px dashed #FFB26B; cursor:pointer; }
+.story-tower.win { outline:3px solid #22A75D; background:#EAF9F0; }
+.story-tower.shake { animation:storyshake .45s; }
+@keyframes storyshake { 25% { transform:translateX(5px); } 75% { transform:translateX(-5px); } }
+.tower-sqs { display:flex; flex-direction:column-reverse; gap:4px; }
+.tower-sq { width:46px; height:32px; border-radius:8px; background:#fff; border:2px solid #E3D2B8; transition:background .2s; }
+.tower-sq.filled { background:#2E9CDB; border-color:#2E9CDB; }
+.tower-sq.filled.plane { background:#F59E0B; border-color:#F59E0B; }
+.tower-label { font-weight:800; color:#6b543a; font-size:.95rem; }
+.story-term { text-align:center; font-weight:800; color:#C25B0E; font-size:1.1rem; }
+.story-table { display:flex; flex-direction:column; gap:8px; align-items:center; }
+.story-num { font-weight:800; color:#22A75D; text-align:center; font-size:1.2rem; }
+.story-say { font-size:1.15rem; line-height:1.9; font-weight:700; }
+.story-dots { display:flex; gap:8px; justify-content:center; margin:8px 0 12px; }
+.story-dots .dot { width:12px; height:12px; border-radius:50%; background:#F0DFC8; }
+.story-dots .dot.on { background:#FF6B1A; transform:scale(1.35); }
+.story-dots .dot.done { background:#22A75D; }
+.story-next { align-self:center; font-size:1.3rem; padding:16px 44px; }

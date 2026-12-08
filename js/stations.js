@@ -59,116 +59,206 @@ function navButtons(prevId, nextId) {
   return d;
 }
 
-/* ===== محطة نلاحظ ===== */
+/* ===== محطة نلاحظ: قصة شنطة اللعب المكركبة ===== */
 function renderNalahaz() {
   const st = STATIONS[0];
-  content.appendChild(heroCard(st, "نفتكر ونلاحظ"));
-  content.appendChild(speechCard("noha", "l1-welcome", NALAHAZ.intro, "var(--orange)"));
+  content.appendChild(heroCard(st, "قصة شنطة اللعب"));
 
-  // قاعدة الترتيب + العرض التوضيحي
-  const rc = el("section", "card");
-  rc.style.setProperty("--accent", "var(--orange)");
-  rc.appendChild(el("div", "section-title", '<span class="st-emoji">🧠</span> ' + NALAHAZ.ruleTitle));
-  const rp = el("p", "", NALAHAZ.rule);
-  rp.style.cssText = "margin-top:8px;font-weight:700;line-height:2;font-size:1.05rem";
-  rc.appendChild(rp);
-  const ra = el("div", ""); ra.style.marginTop = "6px";
-  ra.appendChild(speakBtn("l1-s1-rule"));
-  rc.appendChild(ra);
+  const stage = el("section", "card");
+  stage.style.setProperty("--accent", "var(--orange)");
+  content.appendChild(stage);
 
-  const demo = el("div", "demo-board");
-  const pics = el("div", "demo-pics");
-  const demoPics = [
-    { id: "straw", e: "🍓" }, { id: "melon", e: "🍈" }, { id: "straw", e: "🍓" },
-    { id: "orange", e: "🍊" }, { id: "melon", e: "🍈" }
+  /* المشهد */
+  const scene = el("div", "story-scene");
+  const toysBox = el("div", "story-toys");
+  const toyDefs = [
+    { kind: "car", e: "🚗" }, { kind: "plane", e: "✈️" }, { kind: "car", e: "🚗" },
+    { kind: "plane", e: "✈️" }, { kind: "car", e: "🚗" }
   ];
-  const picEls = demoPics.map(p => { const d = el("div", "demo-pic", p.e); pics.appendChild(d); return d; });
-  demo.appendChild(pics);
-  const grid = el("div", "demo-grid");
-  const demoCols = [
-    { id: "straw", name: "فراولة", e: "🍓", n: 2, color: "#e11d48" },
-    { id: "melon", name: "شمام", e: "🍈", n: 2, color: "#f59e0b" },
-    { id: "orange", name: "برتقالة", e: "🍊", n: 1, color: "#fb923c" }
-  ];
-  const colSquares = {};
-  demoCols.forEach(c => {
-    const col = el("div", "demo-col");
-    colSquares[c.id] = [];
-    for (let i = 0; i < 3; i++) { const s = el("div", "demo-sq"); col.appendChild(s); colSquares[c.id].push(s); }
-    col.appendChild(el("div", "demo-col-label", c.e));
-    col.appendChild(el("div", "demo-col-name", c.name));
-    grid.appendChild(col);
+  const toys = toyDefs.map(t => {
+    const b = el("button", "story-toy", t.e);
+    b.dataset.kind = t.kind;
+    toysBox.appendChild(b);
+    return b;
   });
-  demo.appendChild(grid);
-  rc.appendChild(demo);
+  scene.appendChild(toysBox);
+  const bigMsg = el("div", "story-big", "");
+  bigMsg.style.display = "none";
+  scene.appendChild(bigMsg);
 
-  let demoTimer = null;
-  function runDemo() {
-    clearTimeout(demoTimer);
-    picEls.forEach(p => p.classList.remove("marked"));
-    demoCols.forEach(c => colSquares[c.id].forEach(s => { s.classList.remove("filled"); s.style.background = "#fff"; }));
-    const fillIdx = { straw: 0, melon: 0, orange: 0 };
-    let i = 0;
-    function step() {
-      if (i >= demoPics.length) return;
-      const p = demoPics[i];
-      picEls[i].classList.add("marked");
-      const sq = colSquares[p.id][fillIdx[p.id]++];
-      sq.classList.add("filled"); sq.style.background = demoCols.find(c => c.id === p.id).color;
-      ding(true);
-      i++;
-      demoTimer = setTimeout(step, 750);
-    }
-    demoTimer = setTimeout(step, 500);
+  const towersWrap = el("div", "story-towers");
+  towersWrap.style.display = "none";
+  const towers = el("div", "story-towers-row");
+  const towerDefs = [
+    { kind: "car", e: "🚗", name: "السيارات", max: 3 },
+    { kind: "plane", e: "✈️", name: "الطيارات", max: 2 }
+  ];
+  const towerSq = {}, towerBtns = {};
+  towerDefs.forEach(td => {
+    const t = el("button", "story-tower");
+    const sqc = el("div", "tower-sqs");
+    towerSq[td.kind] = [];
+    for (let i = 0; i < td.max; i++) { const s = el("div", "tower-sq"); sqc.appendChild(s); towerSq[td.kind].push(s); }
+    t.appendChild(sqc);
+    t.appendChild(el("div", "tower-label", td.e + " " + td.name));
+    towers.appendChild(t);
+    towerBtns[td.kind] = t;
+  });
+  towersWrap.appendChild(towers);
+  const termGraph = el("div", "story-term", "البرجين دول اسمهم «رسم بياني» 📊");
+  termGraph.style.display = "none";
+  towersWrap.appendChild(termGraph);
+  scene.appendChild(towersWrap);
+
+  const tableBox = el("div", "story-table");
+  tableBox.style.display = "none";
+  tableBox.innerHTML = '<div class="story-term">ورقة الأعداد دي اسمها «جدول» 🧮</div>' +
+    '<table class="data-table"><thead><tr><th>النوع</th><th>🚗 سيارة</th><th>✈️ طائرة</th></tr></thead>' +
+    '<tbody><tr><td class="row-label">العدد</td><td class="story-num">3</td><td class="story-num">2</td></tr></tbody></table>';
+  scene.appendChild(tableBox);
+  stage.appendChild(scene);
+
+  /* فقاعة الكلام */
+  const bubRow = el("div", "speech-row");
+  const avatar = el("div", "speech-avatar", "🐱");
+  const bub = el("div", "speech-bubble noha");
+  const who = el("span", "who", "");
+  const say = el("div", "story-say", "");
+  const spkRow = el("div", ""); spkRow.style.marginTop = "6px";
+  const spk = el("button", "speak-btn", "🔊");
+  spkRow.appendChild(spk);
+  bub.appendChild(who); bub.appendChild(say); bub.appendChild(spkRow);
+  bubRow.appendChild(avatar); bubRow.appendChild(bub);
+  stage.appendChild(bubRow);
+
+  const dots = el("div", "story-dots");
+  STORY.forEach(() => dots.appendChild(el("span", "dot")));
+  stage.appendChild(dots);
+  const nextB = el("button", "btn primary story-next", "التالي ⬅");
+  stage.appendChild(nextB);
+
+  let idx = 0;
+  const bubSay = t => { say.textContent = t; };
+  function updateDots() {
+    [...dots.children].forEach((d, i) => {
+      d.className = "dot" + (i < idx ? " done" : i === idx ? " on" : "");
+    });
   }
-  const dc = el("div", "demo-controls");
-  const playB = el("button", "btn primary", "▶️ شغّلي العرض");
-  playB.onclick = runDemo;
-  dc.appendChild(playB);
-  rc.appendChild(dc);
-  content.appendChild(rc);
-  setTimeout(runDemo, 900);
+  function applyScene(s) {
+    bigMsg.style.display = "none"; termGraph.style.display = "none"; tableBox.style.display = "none";
+    if (s === "counted") { bigMsg.textContent = "🚗🚗🚗 = 3 سيارات!"; bigMsg.style.display = ""; }
+    if (s === "towers" || s === "term-graph" || s === "term-table") towersWrap.style.display = "";
+    if (s === "term-graph") termGraph.style.display = "";
+    if (s === "term-table") tableBox.style.display = "";
+  }
 
-  // الملاحظات الذهبية الثلاث
-  const nc = el("section", "card");
-  nc.style.setProperty("--accent", "var(--sky)");
-  nc.appendChild(el("div", "section-title", '<span class="st-emoji">❗</span> ملاحظات مهمة'));
-  const ng = el("div", "notes-grid");
-  NALAHAZ.notes.forEach((n, i) => {
-    const card = el("div", "note-card " + n.cls);
-    card.appendChild(el("span", "note-ico", n.icon));
-    const body = el("div", "");
-    body.appendChild(el("div", "", n.text));
-    const r = el("div", ""); r.style.marginTop = "4px";
-    r.appendChild(speakBtn("l1-s1-note" + (i + 1)));
-    body.appendChild(r);
-    card.appendChild(body);
-    ng.appendChild(card);
-  });
-  nc.appendChild(ng);
-  content.appendChild(nc);
-
-  // القاعدة الذهبية + الأخطاء (عبقري)
-  content.appendChild(speechCard("abqari", "l1-s1-golden", NALAHAZ.golden, "var(--amber)"));
-  const mc = el("section", "card");
-  mc.style.setProperty("--accent", "var(--rose)");
-  mc.appendChild(el("div", "section-title", '<span class="st-emoji">🐥</span> عبقري بيفكرك: ' + NALAHAZ.mistakesTitle));
-  const ml = el("div", "mistakes-list");
-  NALAHAZ.mistakes.forEach(m => ml.appendChild(el("div", "mistake-item", m)));
-  mc.appendChild(ml);
-  content.appendChild(mc);
-
-  content.appendChild(speechCard("noha", "l1-s1-bridge", NALAHAZ.nohaBridge, "var(--orange)"));
-
-  const doneB = el("button", "btn primary", "فهمتها! يلا نكمل 🚀");
-  doneB.style.alignSelf = "center";
-  doneB.onclick = () => {
+  function next() {
+    if (idx < STORY.length - 1) { idx++; showStep(); }
+  }
+  function finishStory() {
     if (!AppState.completed.nalahaz) { AppState.completed.nalahaz = true; addStars(2); }
     Confetti.small(); ding(true);
     AppState.currentStation = "istaeddu"; renderNav(); renderStation("istaeddu");
     scrollTo({ top: 0, behavior: "smooth" });
-  };
-  content.appendChild(doneB);
+  }
+  nextB.onclick = () => { if (STORY[idx].kind === "bridge") finishStory(); else next(); };
+
+  function showStep() {
+    const step = STORY[idx];
+    updateDots();
+    const ch = CHARACTERS[step.char];
+    avatar.textContent = ch.face;
+    bub.className = "speech-bubble " + step.char;
+    who.textContent = ch.name + " " + ch.role;
+    say.textContent = step.say;
+    spk.onclick = () => playClip(step.clip);
+    nextB.style.display = "none";
+    toys.forEach(t => { t.onclick = null; });
+    towerBtns.car.onclick = null; towerBtns.plane.onclick = null;
+    towerBtns.car.className = "story-tower"; towerBtns.plane.className = "story-tower";
+
+    switch (step.kind) {
+      case "intro":
+        nextB.textContent = step.btn;
+        nextB.style.display = "";
+        break;
+      case "collect": {
+        let got = 0;
+        const cars = toys.filter(t => t.dataset.kind === "car");
+        cars.forEach(t => t.onclick = () => {
+          if (t.classList.contains("gathered")) return;
+          t.classList.add("gathered"); ding(true); got++;
+          if (got === cars.length) setTimeout(next, 700);
+        });
+        break; }
+      case "count": {
+        let n = 0;
+        const cars = toys.filter(t => t.dataset.kind === "car");
+        cars.forEach(t => t.classList.remove("gathered"));
+        cars.forEach(t => t.onclick = () => {
+          if (t.classList.contains("marked")) return;
+          t.classList.add("marked");
+          const num = el("span", "toy-num", ++n);
+          t.appendChild(num);
+          ding(true);
+          if (n === cars.length) setTimeout(next, 750);
+        });
+        break; }
+      case "mark-planes": {
+        towersWrap.style.display = "";
+        towerSq.car.forEach(s => s.classList.add("filled"));
+        let n = 0;
+        const planes = toys.filter(t => t.dataset.kind === "plane");
+        planes.forEach(t => t.onclick = () => {
+          if (t.classList.contains("marked")) return;
+          t.classList.add("marked");
+          towerSq.plane[n].classList.add("filled", "plane");
+          n++; ding(true);
+          if (n === planes.length) setTimeout(next, 750);
+        });
+        break; }
+      case "tell":
+        applyScene(step.scene);
+        nextB.textContent = "التالي ⬅";
+        nextB.style.display = "";
+        break;
+      case "tallerq": {
+        applyScene("towers");
+        towerBtns.car.classList.add("ask"); towerBtns.plane.classList.add("ask");
+        const answer = k => {
+          if (k === "car") {
+            towerBtns.car.classList.add("win");
+            towerBtns.car.classList.remove("ask"); towerBtns.plane.classList.remove("ask");
+            bubSay(step.good);
+            spk.onclick = () => playClip(step.goodClip);
+            playClip(step.goodClip);
+            Confetti.small(); ding(true); addStars(1);
+            nextB.textContent = "التالي ⬅";
+            nextB.style.display = "";
+            towerBtns.car.onclick = towerBtns.plane.onclick = null;
+          } else {
+            towerBtns.plane.classList.add("shake");
+            setTimeout(() => towerBtns.plane.classList.remove("shake"), 450);
+            ding(false);
+          }
+        };
+        towerBtns.car.onclick = () => answer("car");
+        towerBtns.plane.onclick = () => answer("plane");
+        break; }
+      case "rule":
+        applyScene("term-table");
+        nextB.textContent = "فهمتها! ⭐";
+        nextB.style.display = "";
+        break;
+      case "bridge":
+        applyScene("term-table");
+        nextB.textContent = step.btn;
+        nextB.style.display = "";
+        break;
+    }
+    playClip(step.clip);
+  }
+  showStep();
 }
 
 /* ===== محطة استعدوا / هيا نتدرب / وقت المحاولة ===== */
@@ -278,7 +368,7 @@ document.querySelectorAll(".char-btn").forEach(b => {
     let text, clip;
     if (k === "noha") { text = "أنا نهى! 😻 هسألك أسئلة حلوة في كل محطة... جاوبي بشطارة!"; clip = null; }
     if (k === "zaki") { text = "أنا ذكي! 🐶 لو وقفتي في حاجة، دوسي على زرار «لمحة من ذكي» وهساعدك من غير ما أقولك الإجابة!"; clip = null; }
-    if (k === "abqari") { text = NALAHAZ.golden; clip = "l1-s1-golden"; }
+    if (k === "abqari") { text = STORY.find(s => s.id === "s1j").say; clip = "l1-s1j"; }
     if (dockBubble) dockBubble.remove();
     dockBubble = el("div", "speech-bubble " + k);
     dockBubble.style.cssText = "position:fixed;bottom:96px;left:50%;transform:translateX(-50%);max-width:340px;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.2)";
