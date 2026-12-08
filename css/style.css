@@ -843,3 +843,42 @@ hr.soft { border: none; border-top: 3px dashed #fde68a; margin: 16px 0; }
 .story-dots .dot.on { background:#FF6B1A; transform:scale(1.35); }
 .story-dots .dot.done { background:#22A75D; }
 .story-next { align-self:center; font-size:1.3rem; padding:16px 44px; }
+
+/* موبايل: زرار التالي ثابت فوق شريط الشخصيات ومفيش حاجة بتغطي الفقاعة */
+@media (max-width: 700px) {
+  .characters-dock { bottom: 6px; gap: 8px; }
+  .char-btn { padding: 3px 10px; border-width: 2px; border-radius: 16px; }
+  .char-face { font-size: 1.3rem; }
+  .char-name { display: none; }
+  .story-next {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: 62px; z-index: 66; width: min(86vw, 340px);
+    padding: 14px 20px; font-size: 1.3rem;
+    box-shadow: 0 10px 26px rgba(234,88,12,.45);
+  }
+  .story-dots { margin: 6px 0 4px; }
+  main, .app, #app { padding-bottom: 150px; }
+}
+@media (max-width: 700px) {
+  .story-stage { display: flex; flex-direction: column; }
+  .story-stage > .speech-row { order: -2; }
+  .story-stage > .story-dots { order: -1; }
+  .story-stage .story-scene { padding: 8px; gap: 6px; }
+  .story-stage .story-say { font-size: 1.1rem; line-height: 1.7; }
+}
+@media (max-width: 700px) {
+  .story-stage .story-toy { width:54px; height:54px; font-size:30px; border-width:2px; border-radius:14px; }
+  .story-stage .story-toy .toy-num { width:26px; height:26px; font-size:15px; top:-10px; }
+  .story-stage .story-toys { gap:6px; }
+  .story-stage .tower-sq { width:38px; height:20px; }
+  .story-stage .tower-sqs { gap:3px; }
+  .story-stage .story-towers-row { gap:14px; }
+  .story-stage .story-tower { padding:4px; }
+  .story-stage .story-big { font-size:1.2rem; }
+  .story-stage .story-term { font-size:1rem; }
+  .story-stage .data-table { font-size:.9rem; }
+  .story-stage .data-table th, .story-stage .data-table td { padding:4px 6px; }
+}
+@media (max-width: 700px) {
+  .story-stage .story-scene:has(.story-towers:not([style*="none"])) .story-toys { display:none; }
+}

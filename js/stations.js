@@ -64,7 +64,7 @@ function renderNalahaz() {
   const st = STATIONS[0];
   content.appendChild(heroCard(st, "قصة شنطة اللعب"));
 
-  const stage = el("section", "card");
+  const stage = el("section", "card story-stage");
   stage.style.setProperty("--accent", "var(--orange)");
   content.appendChild(stage);
 
@@ -140,6 +140,7 @@ function renderNalahaz() {
   let idx = 0;
   const bubSay = t => { say.textContent = t; };
   function updateDots() {
+    if (window.innerWidth <= 700) setTimeout(() => { const hd = document.querySelector('.app-header'); const y = stage.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 8; window.scrollTo({ top: y, behavior: 'smooth' }); }, 60);
     [...dots.children].forEach((d, i) => {
       d.className = "dot" + (i < idx ? " done" : i === idx ? " on" : "");
     });
