@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نجمة الرياضيات | الدرس 1-1: الرسوم البيانية والجداول</title>
+  <meta name="description" content="منصة تعليمية تفاعلية مبهجة لمادة الرياضيات - الصف الثاني الابتدائي - الفصل 1: الرسوم البيانية والجداول" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>⭐</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-star">⭐</span>
+        <div class="brand-text">
+          <h1>نجمة الرياضيات</h1>
+          <p>الصف الثاني الابتدائي · الترم الأول</p>
+        </div>
+      </div>
+      <div class="stars-box" id="stars-box" title="نجومي">
+        <span class="stars-ico">⭐</span>
+        <span class="stars-count" id="stars-count">0</span>
+      </div>
+    </div>
+    <div class="lesson-strip">
+      <span class="chip chapter-chip">الفصل 1: الرسوم البيانية والجداول</span>
+      <span class="chip lesson-chip">الدرس 1-1: الرسوم البيانية والجداول</span>
+      <span class="chip pages-chip">صفحات الكتاب 6 - 9</span>
+    </div>
+  </header>
+
+  <nav class="stations-nav" id="stations-nav" aria-label="محطات الدرس"></nav>
+
+  <main id="station-content" class="station-content"></main>
+
+  <div class="characters-dock" id="characters-dock">
+    <button class="char-btn" data-char="noha" title="نهى القطة - بتسأل">
+      <span class="char-face">🐱</span><span class="char-name">نهى</span>
+    </button>
+    <button class="char-btn" data-char="zaki" title="ذكي الكلب - اللمحات">
+      <span class="char-face">🐶</span><span class="char-name">ذكي</span>
+    </button>
+    <button class="char-btn" data-char="abqari" title="عبقري الكتكوت - القاعدة الذهبية">
+      <span class="char-face">🐥</span><span class="char-name">عبقري</span>
+    </button>
+  </div>
+
+  <div class="keypad-overlay" id="keypad-overlay" hidden>
+    <div class="keypad-card">
+      <div class="keypad-title" id="keypad-title">اكتبي العدد</div>
+      <div class="keypad-grid" id="keypad-grid"></div>
+      <button class="keypad-close" id="keypad-close">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="certificate-overlay" id="certificate-overlay" hidden>
+    <div class="certificate-card">
+      <div class="cert-trophy">🏆</div>
+      <h2>شهادة بطلة الرياضيات</h2>
+      <p class="cert-line">تشهد منصة نجمة الرياضيات بأن</p>
+      <p class="cert-name">رحمة</p>
+      <p class="cert-line">أتمت الدرس <strong>1-1: الرسوم البيانية والجداول</strong> بنجاح مبهر!</p>
+      <p class="cert-stars" id="cert-stars">⭐</p>
+      <button class="btn primary" id="cert-close">يلا نكمل اللعب! 🎈</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">صُنع بحب لرحمة 💛 · نجمة الرياضيات ⭐</footer>
+
+  <script src="./js/lesson-data.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/board.js"></script>
+  <script src="./js/stations.js"></script>
+</body>
+</html>
